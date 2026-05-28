@@ -1,0 +1,160 @@
+---
+title: "Apa Itu API dalam Web Development? Penjelasan Mudah untuk Pemula"
+description: "Penjelasan sederhana tentang API, cara kerjanya, dan kenapa API penting untuk menghubungkan frontend, backend, dan database."
+date: "2026-05-25"
+category: "Coding"
+slug: "apa-itu-api-dalam-web-development"
+author: "Muhammad Fauzan"
+---
+
+# Apa Itu API dalam Web Development? Penjelasan Mudah untuk Pemula
+
+Saat belajar frontend dan backend, kamu akan sering menemukan istilah **API**.
+
+API adalah salah satu bagian penting dalam pembuatan website modern. API membantu frontend dan backend saling berkomunikasi.
+
+Secara sederhana, **API adalah jembatan untuk mengirim dan menerima data antar aplikasi**.
+
+---
+
+## Kenapa API Penting?
+
+Website modern biasanya tidak hanya menampilkan halaman statis. Website sering membutuhkan data.
+
+Contohnya:
+
+- Data akun pengguna
+- Data produk
+- Data artikel blog
+- Data komentar
+- Data pesanan
+- Data hasil pencarian
+
+Frontend bertugas menampilkan data tersebut. Backend bertugas memproses dan mengambil data dari database. API menjadi jalur komunikasi di antara keduanya.
+
+---
+
+## Contoh API dalam Kehidupan Sehari-hari
+
+Bayangkan kamu membuka aplikasi ojek online.
+
+Saat kamu melihat harga perjalanan, aplikasi akan meminta data ke server. Server menghitung jarak, tarif, promo, dan driver yang tersedia. Setelah itu, server mengirim data kembali ke aplikasi.
+
+Proses meminta dan menerima data itu terjadi melalui API.
+
+Alurnya kira-kira seperti ini:
+
+1. User membuka aplikasi.
+2. Frontend mengirim request ke API.
+3. Backend menerima request.
+4. Backend mengambil atau memproses data.
+5. API mengirim response ke frontend.
+6. Frontend menampilkan hasil ke user.
+
+---
+
+## Request dan Response
+
+Dalam API, ada dua istilah dasar yang penting:
+
+### 1. Request
+
+Request adalah permintaan data dari frontend ke backend.
+
+Contoh:
+
+```text
+Frontend meminta daftar artikel blog.
+```
+
+### 2. Response
+
+Response adalah jawaban dari backend ke frontend.
+
+Contoh:
+
+```json
+{
+  "title": "Apa Itu Frontend dan Backend?",
+  "category": "Coding",
+  "author": "Muhammad Fauzan"
+}
+```
+
+---
+
+## Method yang Sering Digunakan
+
+API biasanya memakai beberapa method:
+
+| Method | Fungsi |
+| --- | --- |
+| GET | Mengambil data |
+| POST | Mengirim data baru |
+| PUT | Mengubah data secara penuh |
+| PATCH | Mengubah sebagian data |
+| DELETE | Menghapus data |
+
+Contoh sederhana:
+
+- `GET /api/posts` untuk mengambil semua artikel
+- `GET /api/posts/1` untuk mengambil satu artikel
+- `POST /api/posts` untuk membuat artikel baru
+- `DELETE /api/posts/1` untuk menghapus artikel
+
+---
+
+## API di Next.js
+
+Di Next.js, kamu bisa membuat API langsung di dalam project.
+
+Contoh struktur sederhana:
+
+```text
+app/
+  api/
+    posts/
+      route.ts
+```
+
+Contoh isi `route.ts`:
+
+```ts
+export async function GET() {
+  return Response.json({
+    message: "Halo dari API blogmarkojan"
+  });
+}
+```
+
+Nanti API bisa dibuka lewat:
+
+```text
+http://localhost:3000/api/posts
+```
+
+---
+
+## API dan Database
+
+API sering digunakan untuk menghubungkan aplikasi dengan database.
+
+Contohnya:
+
+1. Frontend meminta data artikel.
+2. API menerima request.
+3. Backend mengambil data dari database.
+4. API mengirim data artikel ke frontend.
+5. Frontend menampilkan artikel ke user.
+
+Database tidak langsung diakses oleh frontend. Biasanya frontend meminta data melalui API agar lebih aman dan terstruktur.
+
+---
+
+## Kesimpulan
+
+API adalah jembatan antara frontend, backend, dan database.
+
+Kalau kamu ingin membuat website yang lebih lengkap, kamu perlu memahami cara API bekerja. Setelah paham API, kamu akan lebih mudah membuat fitur seperti login, dashboard admin, sistem CRUD, form kontak, toko online, dan aplikasi berbasis data.
+
+Untuk pemula, cukup pahami dulu konsep request, response, method, dan alur data. Setelah itu, kamu bisa mulai membuat API sederhana dengan Next.js.

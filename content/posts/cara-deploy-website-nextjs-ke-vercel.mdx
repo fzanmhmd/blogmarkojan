@@ -1,0 +1,172 @@
+---
+title: "Cara Deploy Website Next.js ke Vercel untuk Pemula"
+description: "Panduan sederhana untuk upload project Next.js ke GitHub lalu deploy ke Vercel agar website bisa online."
+date: "2026-05-25"
+category: "Deploy Website"
+slug: "cara-deploy-website-nextjs-ke-vercel"
+author: "Muhammad Fauzan"
+---
+
+# Cara Deploy Website Next.js ke Vercel untuk Pemula
+
+Setelah membuat website dengan Next.js, langkah berikutnya adalah deploy.
+
+Deploy artinya membuat website kamu bisa diakses online oleh orang lain. Salah satu platform yang paling populer untuk deploy Next.js adalah **Vercel**.
+
+Vercel cocok untuk pemula karena prosesnya sederhana, cepat, dan terhubung langsung dengan GitHub.
+
+---
+
+## Yang Perlu Disiapkan
+
+Sebelum deploy, siapkan beberapa hal ini:
+
+- Project Next.js yang sudah bisa jalan di lokal
+- Akun GitHub
+- Akun Vercel
+- Node.js
+- Git
+- Koneksi internet
+
+Pastikan project bisa dijalankan dengan:
+
+```bash
+npm run dev
+```
+
+Kalau website bisa dibuka di browser, berarti project siap di-upload.
+
+---
+
+## Cek Build Project
+
+Sebelum deploy, jalankan build terlebih dahulu:
+
+```bash
+npm run build
+```
+
+Kalau build berhasil, biasanya project lebih aman untuk dikirim ke Vercel.
+
+Jika ada error, baca pesan errornya dan perbaiki dulu sebelum deploy.
+
+---
+
+## Upload Project ke GitHub
+
+Masuk ke folder project:
+
+```bash
+cd nama-project
+```
+
+Inisialisasi Git:
+
+```bash
+git init
+```
+
+Tambahkan semua file:
+
+```bash
+git add .
+```
+
+Buat commit:
+
+```bash
+git commit -m "Initial commit"
+```
+
+Buat repository baru di GitHub, lalu hubungkan project lokal ke repository tersebut.
+
+Contoh:
+
+```bash
+git remote add origin https://github.com/username/nama-project.git
+git branch -M main
+git push -u origin main
+```
+
+---
+
+## Deploy ke Vercel
+
+Setelah project ada di GitHub, buka Vercel.
+
+Langkahnya:
+
+1. Login ke Vercel.
+2. Klik Add New Project.
+3. Pilih repository dari GitHub.
+4. Pastikan framework terdeteksi sebagai Next.js.
+5. Klik Deploy.
+
+Tunggu proses build selesai. Setelah itu Vercel akan memberikan link website.
+
+Contoh link:
+
+```text
+https://nama-project.vercel.app
+```
+
+---
+
+## Menghubungkan Domain
+
+Kalau kamu punya domain sendiri, kamu bisa menghubungkannya ke project Vercel.
+
+Contoh:
+
+```text
+markojan.com
+blog.markojan.com
+```
+
+Di dashboard Vercel, buka menu Domains, lalu masukkan domain kamu. Setelah itu ikuti instruksi DNS yang diberikan Vercel.
+
+---
+
+## Update Website Setelah Deploy
+
+Salah satu kelebihan Vercel adalah setiap kali kamu push perubahan ke GitHub, website akan otomatis deploy ulang.
+
+Alurnya:
+
+1. Edit project di lokal.
+2. Jalankan build untuk memastikan aman.
+3. Commit perubahan.
+4. Push ke GitHub.
+5. Vercel otomatis deploy versi terbaru.
+
+Contoh command:
+
+```bash
+git add .
+git commit -m "Update website content"
+git push
+```
+
+---
+
+## Error yang Sering Muncul
+
+Beberapa error yang sering muncul saat deploy:
+
+- Package belum ter-install dengan benar
+- Ada file yang belum di-commit
+- Environment variable belum diisi
+- Build gagal karena TypeScript error
+- Path file salah huruf besar atau kecil
+
+Kalau deploy gagal, buka bagian logs di Vercel. Biasanya penyebab error bisa dilihat dari sana.
+
+---
+
+## Kesimpulan
+
+Deploy membuat website kamu bisa online dan dibuka oleh orang lain.
+
+Untuk project Next.js, Vercel adalah pilihan yang sangat mudah dipakai. Kamu cukup upload project ke GitHub, import ke Vercel, lalu klik deploy.
+
+Setelah paham alurnya, kamu bisa deploy website portofolio, blog pribadi, toko online sederhana, dashboard admin, atau project fullstack lainnya.
